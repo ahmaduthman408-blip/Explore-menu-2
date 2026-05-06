@@ -1,0 +1,51 @@
+{
+  "products": [
+    {
+      "id": "1778054893479",
+      "name": "Test Product",
+      "price": 100
+    },
+    {
+      "id": "1",
+      "name": "24K Premium",
+      "price": 15000,
+      "description": "Luxury golden fragrance with long lasting effects.",
+      "image": "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=400",
+      "timerMinutes": 30
+    },
+    {
+      "id": "2",
+      "name": "Rigg Exclusive",
+      "price": 12500,
+      "description": "Bold and confident scent for the modern man.",
+      "image": "https://images.unsplash.com/photo-1523293115678-d290624af58a?auto=format&fit=crop&q=80&w=400",
+      "timerMinutes": 120
+    },
+    {
+      "id": "3",
+      "name": "Smart Collection",
+      "price": 8000,
+      "description": "Everyday elegance in a bottle.",
+      "image": "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&q=80&w=400"
+    },
+    {
+      "id": "4",
+      "name": "Incidence",
+      "price": 18000,
+      "description": "A captivating blend of floral and woody notes.",
+      "image": "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&q=80&w=400",
+      "timerMinutes": 45
+    }
+  ],
+  "orders": [],
+  "reviews": [],
+  "customers": [],
+  "settings": {
+    "websiteName": "EXPLORE MENU",
+    "logo": "",
+    "aboutStory": "EXPLORE MENU delivers premium, affordable fragrances tailored to your personality and lifestyle. We believe that a great scent is more than just a fragrance—it is an invisible extension of who you are, making every entrance memorable and every exit unforgettable."
+  },
+  "admin": {
+    "password": "Abu Nasir"
+  }
+}
