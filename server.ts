@@ -1,4 +1,5 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+dotenv.config({ path: '.env.local', override: true });
 import express from "express";
 import { createServer as createViteServer } from "vite";
 import cors from "cors";
@@ -10,7 +11,8 @@ import fs from "fs";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const supabaseUrl = process.env.VITE_SUPABASE_URL || '';
+const rawSupabaseUrl = process.env.VITE_SUPABASE_URL || '';
+const supabaseUrl = rawSupabaseUrl.replace(/\/rest\/v1\/?$/, '');
 const supabaseKey = process.env.VITE_SUPABASE_ANON_KEY || '';
 const supabase = createClient(supabaseUrl || 'https://dummy.supabase.co', supabaseKey || 'dummy');
 
@@ -64,7 +66,10 @@ async function startServer() {
       const payload = { ...req.body, timer_minutes: req.body.timerMinutes };
       delete payload.timerMinutes;
       const { data, error } = await supabase.from('products').insert([payload]).select().single();
-      if (error) return res.status(500).json({ error: error.message });
+      if (error) {
+        console.error("Supabase insert error:", error);
+        return res.status(500).json({ error: error.message, details: error.details, hint: error.hint });
+      }
       if (data) data.timerMinutes = data.timer_minutes;
       return res.json(data);
     }

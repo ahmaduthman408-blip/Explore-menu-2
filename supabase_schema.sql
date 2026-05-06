@@ -66,17 +66,20 @@ ALTER TABLE public.settings ENABLE ROW LEVEL SECURITY;
 
 -- Products: Everyone can read, Admin/Server can manage
 CREATE POLICY "Enable read access for all users on products" ON public.products FOR SELECT USING (true);
-CREATE POLICY "Enable all access for service/admin" ON public.products USING (true);
+CREATE POLICY "Enable insert for all users on products" ON public.products FOR INSERT WITH CHECK (true);
+CREATE POLICY "Enable update for all users on products" ON public.products FOR UPDATE USING (true);
+CREATE POLICY "Enable delete for all users on products" ON public.products FOR DELETE USING (true);
 
 -- Orders: Everyone can insert, Admin/Server can manage and read all
 CREATE POLICY "Enable insert for all users" ON public.orders FOR INSERT WITH CHECK (true);
-CREATE POLICY "Enable read/update for service/admin" ON public.orders USING (true);
+CREATE POLICY "Enable read/update for all users" ON public.orders FOR SELECT USING (true);
+CREATE POLICY "Enable update for all users on orders" ON public.orders FOR UPDATE USING (true);
 
 -- Reviews: Everyone can read and insert, Admin can delete
 CREATE POLICY "Enable read access for all users on reviews" ON public.reviews FOR SELECT USING (true);
 CREATE POLICY "Enable insert for all users on reviews" ON public.reviews FOR INSERT WITH CHECK (true);
-CREATE POLICY "Enable delete for service/admin" ON public.reviews FOR DELETE USING (true);
+CREATE POLICY "Enable delete for all users on reviews" ON public.reviews FOR DELETE USING (true);
 
 -- Settings: Everyone can read, Admin can update
 CREATE POLICY "Enable read access for all users on settings" ON public.settings FOR SELECT USING (true);
-CREATE POLICY "Enable update for service/admin" ON public.settings FOR UPDATE USING (true);
+CREATE POLICY "Enable update for all users on settings" ON public.settings FOR UPDATE USING (true);
